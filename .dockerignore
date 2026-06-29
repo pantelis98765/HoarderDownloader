@@ -1,0 +1,9 @@
+downloads/
+**/__pycache__/
+*.pyc
+.git/
+.gitignore
+.venv/
+venv/
+*.md
+/tmp/

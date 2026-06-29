@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PornHoarder Downloader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="brand">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </div>
+        <div>
+          <h1>PornHoarder <span>Downloader</span></h1>
+          <p class="tagline">Paste a video link — we resolve the host and save it for you.</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="composer">
+      <form id="job-form" autocomplete="off">
+        <div class="form-row">
+          <div class="input-wrap">
+            <svg class="link-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+            <input id="url" type="text" placeholder="Paste a video URL — PornHoarder, Pornhub, xHamster, XVideos, Eporner…" required />
+          </div>
+          <button type="submit" id="submit-btn">
+            <span class="btn-label">Download</span>
+          </button>
+        </div>
+        <div class="input-wrap">
+          <svg class="link-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+            <line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>
+          <input id="name" type="text" placeholder="Optional filename — e.g. the Whisparr / scene ID (saved before download)" />
+        </div>
+        <label class="check-row" for="flat">
+          <input id="flat" type="checkbox" />
+          <span class="check-box"></span>
+          <span class="check-label">Save directly in <code>/downloads</code> (no per-title folder)</span>
+        </label>
+      </form>
+      <p class="hint">Set a filename to drop the file straight into a Whisparr blackhole with the right ID. Leave blank to use the video's title. Tip: if one server fails (captcha), try a different host tab (streamtape, vidhide…) on the video page.</p>
+    </section>
+
+    <section class="settings-card">
+      <button type="button" id="settings-toggle" class="settings-toggle" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span>Whisparr auto-import</span>
+        <span id="whisparr-badge" class="badge badge-off">off</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div id="settings-body" class="settings-body" hidden>
+        <label class="check-row" for="w-enabled">
+          <input id="w-enabled" type="checkbox" />
+          <span class="check-box"></span>
+          <span class="check-label">Automatically import finished downloads into Whisparr</span>
+        </label>
+        <div class="setting-grid">
+          <label class="field">Server URL
+            <input id="w-url" type="text" placeholder="http://localhost:6969" />
+          </label>
+          <label class="field">API Key
+            <input id="w-key" type="password" placeholder="Whisparr → Settings → General" />
+          </label>
+          <label class="field">Downloads path as Whisparr sees it
+            <input id="w-path" type="text" placeholder="Leave blank if the path is identical" />
+          </label>
+          <label class="field">Import mode
+            <select id="w-mode">
+              <option value="Copy">Copy (keep a copy here)</option>
+              <option value="Move">Move (into Whisparr library)</option>
+            </select>
+          </label>
+        </div>
+        <div class="settings-actions">
+          <button type="button" id="w-test" class="btn-secondary">Test connection</button>
+          <button type="button" id="w-save" class="btn-primary">Save</button>
+          <span id="w-status" class="w-status"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="settings-card">
+      <button type="button" id="stash-toggle" class="settings-toggle" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <span>Scene matching (StashDB)</span>
+        <span id="stash-badge" class="badge badge-off">off</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div id="stash-body" class="settings-body" hidden>
+        <label class="check-row" for="s-enabled">
+          <input id="s-enabled" type="checkbox" />
+          <span class="check-box"></span>
+          <span class="check-label">Identify scenes &amp; rename to <code>Studio - Date - Title</code></span>
+        </label>
+        <div class="setting-grid">
+          <label class="field">StashDB endpoint
+            <input id="s-endpoint" type="text" placeholder="https://stashdb.org/graphql" />
+          </label>
+          <label class="field">API Key
+            <input id="s-key" type="password" placeholder="StashDB → Account → API key" />
+          </label>
+          <label class="check-row field-wide" for="s-nfo">
+            <input id="s-nfo" type="checkbox" />
+            <span class="check-box"></span>
+            <span class="check-label">Also write a <code>.nfo</code> sidecar next to each file</span>
+          </label>
+        </div>
+        <div class="settings-actions">
+          <button type="button" id="s-test" class="btn-secondary">Test connection</button>
+          <button type="button" id="s-save" class="btn-primary">Save</button>
+          <span id="s-status" class="w-status"></span>
+        </div>
+        <p class="hint" style="margin-top:14px">Matches by the video title automatically. If a match is uncertain, paste a StashDB scene URL or ID into the <b>filename</b> field above to force the right one.</p>
+      </div>
+    </section>
+
+    <section class="jobs">
+      <div class="jobs-head">
+        <h2>Downloads</h2>
+        <span id="job-count" class="count">0</span>
+        <button type="button" id="clear-completed" class="btn-clear" style="display:none">Clear completed</button>
+        <div class="concurrency">
+          <label for="max-concurrent">Simultaneous</label>
+          <input id="max-concurrent" type="number" min="1" max="20" value="2" />
+        </div>
+      </div>
+      <div id="jobs-list" class="jobs-list"></div>
+      <div id="empty" class="empty">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <p>No downloads yet. Paste a link above to get started.</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>Runs locally in Docker · Playwright + yt-dlp</span>
+    </footer>
+  </div>
+
+  <template id="job-template">
+    <article class="job" data-id="">
+      <div class="job-main">
+        <div class="job-status-dot"></div>
+        <div class="job-body">
+          <div class="job-title">…</div>
+          <div class="job-meta"></div>
+          <div class="progress"><div class="progress-bar"></div></div>
+          <div class="job-sub"></div>
+        </div>
+      </div>
+      <div class="job-actions">
+        <a class="btn-download" href="#" download style="display:none">Save file</a>
+        <button class="btn-import" title="Re-send to Whisparr" style="display:none">Import now</button>
+        <button class="btn-rename" title="Rename file" style="display:none">Rename</button>
+        <button class="btn-log" title="Toggle log">Log</button>
+        <button class="btn-del" title="Remove">✕</button>
+      </div>
+      <pre class="job-log" style="display:none"></pre>
+    </article>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>

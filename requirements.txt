@@ -1,0 +1,7 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+playwright==1.49.1
+# Unpinned on purpose: yt-dlp ships site-extractor fixes almost weekly, so a
+# downloader should always build against the newest release.
+yt-dlp
+pydantic==2.10.4
